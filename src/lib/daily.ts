@@ -34,6 +34,10 @@ export const DAILY_QUOTE_ID_OVERRIDES: Readonly<Record<string, string>> = {
   "2026-11-22": "manual-genesis-32-10-12-grandma",
   "2026-11-23": "manual-genesis-42-14-15-grandma",
   "2026-11-24": "manual-judges-14-14-15-grandma",
+  "2026-12-06": "manual-genesis-34-30-31-grandma",
+  "2026-12-07": "manual-genesis-50-24-25-grandma",
+  "2026-12-08": "manual-1-kings-01-11-13-grandma",
+  "2026-12-09": "manual-genesis-31-26-27-grandma",
 };
 
 function toLocalPlainDate(date: DailyDateInput): Temporal.PlainDate {

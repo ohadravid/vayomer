@@ -6,6 +6,99 @@
   "mode": "manual",
   "items": [
     {
+      "id": "manual-genesis-31-26-27-grandma",
+      "source": {
+        "method": "manual",
+        "book_code": "GEN",
+        "book": "Genesis",
+        "book_he": "בראשית",
+        "chapter": 31,
+        "quote_verse_start": 26,
+        "quote_verse_end": 27,
+        "emoji": "👵"
+      },
+      "en": {
+        "quote": "And Laban said to Jacob, What hast thou done, that thou hast stolen away unawares to me, and carried away my daughters, as captives taken with the sword? Wherefore didst thou flee away secretly, and steal away from me; and didst not tell me, that I might have sent thee away with mirth, and with songs, with tabret, and with harp?",
+        "riddle": "What hast thou done, that thou hast stolen away unawares to me, and carried away my daughters, as captives taken with the sword?",
+        "speaker": "Laban",
+        "listener": "Jacob",
+        "book": "Genesis",
+        "options": {
+          "speaker": [
+            "Isaac",
+            "Esau",
+            "Abimelech"
+          ],
+          "listener": [
+            "Esau",
+            "Abraham",
+            "Lot"
+          ]
+        },
+        "bonus": "stolen",
+        "bonus_hint": {
+          "quote": "And Laban went to shear his sheep: and Rachel had stolen the images that were her father's.",
+          "source": {
+            "book": "Genesis",
+            "chapter": 31,
+            "start": 19,
+            "end": 19
+          }
+        }
+      },
+      "he": {
+        "quote": "וַיֹּאמֶר לָבָן לְיַעֲקֹב מֶה עָשִׂיתָ וַתִּגְנֹב אֶת־לְבָבִי וַתְּנַהֵג אֶת־בְּנֹתַי כִּשְׁבֻיוֹת חָֽרֶב לָמָּה נַחְבֵּאתָ לִבְרֹחַ וַתִּגְנֹב אֹתִי וְלֹא־הִגַּדְתָּ לִּי וָֽאֲשַׁלֵּחֲךָ בְּשִׂמְחָה וּבְשִׁרִים בְּתֹף וּבְכִנּֽוֹר",
+        "riddle": "מֶה עָשִׂיתָ וַתִּגְנֹב אֶת־לְבָבִי וַתְּנַהֵג אֶת־בְּנֹתַי כִּשְׁבֻיוֹת חָֽרֶב",
+        "speaker": "לָבָן",
+        "listener": "יַעֲקֹב",
+        "book": "בראשית",
+        "options": {
+          "speaker": [
+            "יִצְחָק",
+            "עֵשָׂו",
+            "אֲבִימֶלֶךְ"
+          ],
+          "listener": [
+            "עֵשָׂו",
+            "אַבְרָהָם",
+            "לוֹט"
+          ]
+        },
+        "bonus": "וַתִּגְנֹב",
+        "bonus_hint": {
+          "quote": "וְלָבָן הָלַךְ לִגְזֹז אֶת־צֹאנוֹ וַתִּגְנֹב רָחֵל אֶת־הַתְּרָפִים אֲשֶׁר לְאָבִֽיהָ",
+          "source": {
+            "book": "בראשית",
+            "chapter": 31,
+            "start": 19,
+            "end": 19
+          }
+        }
+      },
+      "raw_quote_source": {
+        "en": {
+          "26": "And Laban said to Jacob, What hast thou done, that thou hast stolen away unawares to me, and carried away my daughters, as captives taken with the sword?",
+          "27": "Wherefore didst thou flee away secretly, and steal away from me; and didst not tell me, that I might have sent thee away with mirth, and with songs, with tabret, and with harp?"
+        },
+        "he": {
+          "26": "וַיֹּאמֶר לָבָן לְיַעֲקֹב מֶה עָשִׂיתָ וַתִּגְנֹב אֶת־לְבָבִי וַתְּנַהֵג אֶת־בְּנֹתַי כִּשְׁבֻיוֹת חָֽרֶב׃",
+          "27": "לָמָּה נַחְבֵּאתָ לִבְרֹחַ וַתִּגְנֹב אֹתִי וְלֹא־הִגַּדְתָּ לִּי וָֽאֲשַׁלֵּחֲךָ בְּשִׂמְחָה וּבְשִׁרִים בְּתֹף וּבְכִנּֽוֹר׃"
+        }
+      },
+      "ref": {
+        "chapter": 31,
+        "start": 26,
+        "end": 27
+      },
+      "meta": {
+        "mode": "manual",
+        "source": "manual-spec",
+        "template_item_id": "",
+        "bonus_source": "manual",
+        "bonus_hint_source": "manual"
+      }
+    },
+    {
       "id": "manual-genesis-31-38-40-grandma",
       "source": {
         "method": "manual",
