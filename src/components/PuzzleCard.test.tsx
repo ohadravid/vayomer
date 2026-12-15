@@ -1,10 +1,11 @@
 import React from "react";
-import { readFileSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
+import path from "node:path";
 import { renderToStaticMarkup } from "react-dom/server";
 import { JSDOM } from "jsdom";
 import { describe, expect, it, vi } from "vitest";
 import { PuzzleCard } from "./PuzzleCard";
-import { maskHardWord, pickHardWordPlaceholderForId } from "../lib/format";
+import { maskHardWord, pickHardWordPlaceholderForId, splitQuoteForHighlight } from "../lib/format";
 import type { Lang, PuzzleItem } from "../types";
 
 vi.mock("react-i18next", () => ({
@@ -84,5 +85,80 @@ describe.each(["en", "he"] as const)("PuzzleCard masking in %s", (lang) => {
     const document = renderCard(mismatched);
     expect(document.querySelector("#fullQuote > .quote-hidden.veil")?.textContent)
       .toBe(document.querySelector("#fullQuote")?.textContent);
+  });
+});
+
+describe("PuzzleCard exodus-10-29-29 regression and corpus highlight invariants", () => {
+  const exodusTen = JSON.parse(readFileSync("data/processed/generated_options/exodus-010.json", "utf8"))
+    .items as PuzzleItem[];
+  const exodus1029 = exodusTen.find((item) => item.id === "exodus-10-29-29");
+
+  it("highlights exodus-10-29-29 in Hebrew with masked bonus and keeps context veiled", () => {
+    expect(exodus1029).toBeDefined();
+    language = "he";
+    const puzzle = exodus1029!;
+    const placeholder = pickHardWordPlaceholderForId(puzzle.id);
+
+    const hiddenDoc = renderCard(puzzle);
+    const highlighted = hiddenDoc.querySelector("#fullQuote .highlight");
+    expect(highlighted).not.toBeNull();
+    expect(highlighted?.textContent).toContain(placeholder);
+    expect(highlighted?.textContent).not.toContain("פָּנֶֽיך");
+    expect(highlighted?.textContent).not.toContain(puzzle.he.bonus);
+    expect(hiddenDoc.querySelectorAll("#fullQuote > .quote-hidden.veil").length).toBe(2);
+    expect(hiddenDoc.querySelector("#fullQuote > .quote-hidden.veil")?.textContent).not.toBe(
+      hiddenDoc.querySelector("#fullQuote")?.textContent
+    );
+
+    const revealedDoc = renderCard(puzzle, { revealed: true, sourceRevealed: true });
+    expect(revealedDoc.querySelector("#fullQuote")?.textContent).toBe(puzzle.he.quote);
+    expect(revealedDoc.querySelector("#fullQuote .highlight")?.textContent?.endsWith("פָּנֶֽיךָ")).toBe(true);
+  });
+
+  it("highlights exodus-10-29-29 in English with masked context bonus", () => {
+    expect(exodus1029).toBeDefined();
+    language = "en";
+    const puzzle = exodus1029!;
+    const document = renderCard(puzzle);
+
+    expect(document.querySelector("#fullQuote .highlight")?.textContent).toBe(puzzle.en.riddle);
+    expect(document.querySelector("#fullQuote")?.textContent).not.toContain(puzzle.en.bonus);
+    expect(document.querySelector("#fullQuote .quote-hidden .quote-emoji")).not.toBeNull();
+  });
+
+  it("highlights every riddle in the entire quote corpus without dropping combining marks", () => {
+    const dirs = ["data/processed/generated_options", "data/manual_quotes"];
+    const allPuzzles = dirs.flatMap((dir) =>
+      readdirSync(dir)
+        .filter((file) => file.endsWith(".json"))
+        .sort()
+        .flatMap((file) => {
+          const payload = JSON.parse(readFileSync(path.join(dir, file), "utf8")) as { items: PuzzleItem[] };
+          return payload.items;
+        })
+    );
+
+    expect(allPuzzles.length).toBeGreaterThan(0);
+
+    for (const puzzle of allPuzzles) {
+      const placeholder = pickHardWordPlaceholderForId(puzzle.id);
+      for (const lang of ["en", "he"] as const) {
+        const text = puzzle[lang];
+        const bonus = text.bonus ?? "";
+        const parts = splitQuoteForHighlight(text.quote, text.riddle, {
+          hardWord: bonus,
+          placeholder,
+          lang,
+        });
+
+        expect(parts.found, `${puzzle.id} (${lang}) riddle not found`).toBe(true);
+        if (!parts.found) continue;
+        expect(parts.riddle.trim().length, `${puzzle.id} (${lang}) empty highlighted riddle`).toBeGreaterThan(0);
+        expect(`${parts.before}${parts.riddle}${parts.after}`).toBe(
+          maskHardWord(text.quote, bonus, placeholder, lang)
+        );
+        expect(parts.after, `${puzzle.id} (${lang}) starts after-span with combining mark`).not.toMatch(/^\p{Mn}/u);
+      }
+    }
   });
 });

@@ -2,7 +2,7 @@ import { useTranslation } from "react-i18next";
 import { getLanguageFromI18n } from "../lib/language";
 import { buildReaderHrefFromSource } from "../lib/sourceReader";
 import type { PuzzleItem } from "../types";
-import { highlightQuote, maskHardWord, pickHardWordPlaceholderForId } from "../lib/format";
+import { highlightQuote, pickHardWordPlaceholderForId } from "../lib/format";
 
 type Props = {
   puzzle: PuzzleItem;
@@ -103,12 +103,12 @@ export function PuzzleCard({
   const unmaskedQuote = revealed || quoteRevealed;
   const shouldMaskBonusInVisibleQuote = unmaskedQuote && sourceRevealed && !revealed && !bonusRevealed;
   const shouldMaskBonus = !unmaskedQuote || shouldMaskBonusInVisibleQuote;
-  const renderedQuote = shouldMaskBonus ? maskHardWord(quote, bonus, placeholder, lang) : quote;
-  // Exact matching in the quote must not become fuzzy matching in its riddle.
-  const shouldMaskRiddle = shouldMaskBonus &&
-    (!quote.includes(bonus.trim()) || riddleText.includes(bonus.trim()));
-  const renderedRiddle = shouldMaskRiddle ? maskHardWord(riddleText, bonus, placeholder, lang) : riddleText;
-  const quoteContent = highlightQuote(renderedQuote, renderedRiddle, shouldMaskBonus ? placeholder : "");
+  const quoteContent = highlightQuote(
+    quote,
+    riddleText,
+    shouldMaskBonus ? placeholder : "",
+    shouldMaskBonus ? { hardWord: bonus, lang } : undefined
+  );
 
   const book = getBookLabel(puzzle, lang);
   const mainSourceRange = getMainSourceRange(puzzle);

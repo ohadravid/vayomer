@@ -53,7 +53,23 @@ export function pickHardWordPlaceholderForId(quoteId: string): string {
 
 function escapeRegex(text: string): string {
   return text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-}``
+}
+
+type TextReplacement = {
+  start: number;
+  end: number;
+  replacement: string;
+};
+
+export type QuoteHighlightMaskOptions = {
+  hardWord: string;
+  placeholder: string;
+  lang?: Lang;
+};
+
+export type QuoteHighlightParts =
+  | { found: true; before: string; riddle: string; after: string }
+  | { found: false; full: string };
 
 function maskTokenCharacters(value: string, placeholder: string): string {
   return Array.from(value)
@@ -98,38 +114,119 @@ function maskTokenSubstring(token: string, normalizedLengthToMask: number, place
     .join("");
 }
 
-export function maskHardWord(quote: string, hardWord: string, placeholder: string, lang?: Lang): string {
-  if (!quote || !hardWord) return quote;
+function findHardWordReplacements(
+  quote: string,
+  hardWord: string,
+  placeholder: string,
+  lang?: Lang
+): TextReplacement[] {
+  if (!quote || !hardWord) return [];
   const trimmedHardWord = hardWord.trim();
-  if (!trimmedHardWord) return quote;
+  if (!trimmedHardWord) return [];
 
   const pattern = escapeRegex(trimmedHardWord);
-  if (!pattern) return quote;
+  if (!pattern) return [];
   const exactRegex = new RegExp(pattern, "gu");
-  const exactMasked = quote.replace(exactRegex, (match) => maskTokenCharacters(match, placeholder));
+  const exactReplacements: TextReplacement[] = [];
 
-  if (exactMasked !== quote) return exactMasked;
+  for (const match of quote.matchAll(exactRegex)) {
+    const value = match[0] ?? "";
+    const start = match.index ?? 0;
+    if (!value) continue;
+    const replacement = maskTokenCharacters(value, placeholder);
+    if (replacement !== value) {
+      exactReplacements.push({ start, end: start + value.length, replacement });
+    }
+  }
+
+  if (exactReplacements.length > 0) return exactReplacements;
 
   const resolvedLang = lang ?? (containsHebrew(trimmedHardWord) ? "he" : "en");
-  if (resolvedLang !== "he") return exactMasked;
+  if (resolvedLang !== "he") return [];
 
   const normalizedTarget = normalizeHebrewForMaskMatch(trimmedHardWord);
-  if (!normalizedTarget || /\s/u.test(normalizedTarget)) return exactMasked;
+  if (!normalizedTarget || /\s/u.test(normalizedTarget)) return [];
 
-  let replaced = false;
-  const fuzzyMasked = quote.replace(HEBREW_MASK_WORD_REGEX, (token) => {
+  const fuzzyReplacements: TextReplacement[] = [];
+  for (const match of quote.matchAll(HEBREW_MASK_WORD_REGEX)) {
+    const token = match[0] ?? "";
+    const start = match.index ?? 0;
     const normalizedToken = normalizeHebrewForMaskMatch(token);
 
     const matchIndex = normalizedToken.indexOf(normalizedTarget);
-    if (matchIndex === -1) return token;
+    if (matchIndex === -1) continue;
 
-    replaced = true;
-    if (normalizedToken === normalizedTarget) return maskTokenCharacters(token, placeholder);
+    const replacement =
+      normalizedToken === normalizedTarget
+        ? maskTokenCharacters(token, placeholder)
+        : maskTokenSubstring(token, normalizedTarget.length, placeholder);
+    fuzzyReplacements.push({ start, end: start + token.length, replacement });
+  }
 
-    return maskTokenSubstring(token, normalizedTarget.length, placeholder);
-  });
+  return fuzzyReplacements;
+}
 
-  return replaced ? fuzzyMasked : exactMasked;
+function applyReplacements(
+  text: string,
+  replacements: readonly TextReplacement[],
+  rangeStart = 0,
+  rangeEnd = text.length
+): string {
+  if (replacements.length === 0) return text.slice(rangeStart, rangeEnd);
+  let out = "";
+  let cursor = rangeStart;
+  for (const { start, end, replacement } of replacements) {
+    if (end <= rangeStart || start >= rangeEnd) continue;
+    if (start > cursor) out += text.slice(cursor, start);
+    out += replacement;
+    cursor = Math.min(end, rangeEnd);
+  }
+  if (cursor < rangeEnd) out += text.slice(cursor, rangeEnd);
+  return out;
+}
+
+export function maskHardWord(quote: string, hardWord: string, placeholder: string, lang?: Lang): string {
+  const replacements = findHardWordReplacements(quote, hardWord, placeholder, lang);
+  return applyReplacements(quote, replacements);
+}
+
+function extendTrailingCombiningMarks(text: string, pos: number): number {
+  const trailingCombining = text.slice(pos).match(/^\p{Mn}+/u);
+  return trailingCombining ? pos + trailingCombining[0].length : pos;
+}
+
+export function splitQuoteForHighlight(
+  quote: string,
+  riddle: string,
+  mask?: QuoteHighlightMaskOptions
+): QuoteHighlightParts {
+  const replacements = mask ? findHardWordReplacements(quote, mask.hardWord, mask.placeholder, mask.lang) : [];
+  if (!quote || !riddle) {
+    return { found: false, full: applyReplacements(quote, replacements) };
+  }
+
+  const idx = quote.indexOf(riddle);
+  if (idx === -1) {
+    return { found: false, full: applyReplacements(quote, replacements) };
+  }
+
+  let riddleStart = idx;
+  let riddleEnd = extendTrailingCombiningMarks(quote, idx + riddle.length);
+
+  for (const { start, end } of replacements) {
+    if (end > riddleStart && start < riddleEnd) {
+      if (start < riddleStart) riddleStart = start;
+      if (end > riddleEnd) riddleEnd = end;
+    }
+  }
+  riddleEnd = extendTrailingCombiningMarks(quote, riddleEnd);
+
+  return {
+    found: true,
+    before: applyReplacements(quote, replacements, 0, riddleStart),
+    riddle: applyReplacements(quote, replacements, riddleStart, riddleEnd),
+    after: applyReplacements(quote, replacements, riddleEnd, quote.length),
+  };
 }
 
 function renderTextWithVerseNumbers(text: string, keyPrefix: string): ReactNode[] {
@@ -202,16 +299,27 @@ export function renderQuoteText(text: string, placeholder = "", keyPrefix = "quo
   return nodes.length > 0 ? nodes : renderTextWithVerseNumbers(text, keyPrefix);
 }
 
-export function highlightQuote(quote: string, riddle: string, placeholder = ""): ReactNode {
-  if (!quote || !riddle) return quote;
-  const idx = quote.indexOf(riddle);
-  if (idx === -1) return <span className="quote-hidden veil">{renderQuoteText(quote, placeholder, "full")}</span>;
+export function highlightQuote(
+  quote: string,
+  riddle: string,
+  placeholder = "",
+  mask?: { hardWord: string; lang?: Lang }
+): ReactNode {
+  if (!quote) return quote;
+  if (!riddle) return mask ? maskHardWord(quote, mask.hardWord, placeholder, mask.lang) : quote;
 
-  const before = quote.slice(0, idx);
-  const after = quote.slice(idx + riddle.length);
-  const cleanBefore = renderQuoteText(before, placeholder, "before");
-  const cleanRiddle = renderQuoteText(riddle, placeholder, "riddle");
-  const cleanAfter = renderQuoteText(after, placeholder, "after");
+  const parts = splitQuoteForHighlight(
+    quote,
+    riddle,
+    mask ? { hardWord: mask.hardWord, placeholder, lang: mask.lang } : undefined
+  );
+  if (!parts.found) {
+    return <span className="quote-hidden veil">{renderQuoteText(parts.full, placeholder, "full")}</span>;
+  }
+
+  const cleanBefore = renderQuoteText(parts.before, placeholder, "before");
+  const cleanRiddle = renderQuoteText(parts.riddle, placeholder, "riddle");
+  const cleanAfter = renderQuoteText(parts.after, placeholder, "after");
 
   return (
     <>
