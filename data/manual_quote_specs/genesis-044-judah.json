@@ -1,0 +1,38 @@
+{
+  "id": "manual-genesis-44-22-grandma",
+  "book_code": "GEN",
+  "chapter": 44,
+  "quote_verse_start": 22,
+  "quote_verse_end": 22,
+  "source_emoji": "👵",
+  "en": {
+    "riddle": "And we said unto my lord, The lad cannot leave his father: for if he should leave his father, his father would die.",
+    "speaker": "Judah",
+    "listener": "Joseph",
+    "options": {
+      "speaker": ["Reuben", "Benjamin", "Jacob"],
+      "listener": ["Pharaoh", "Benjamin", "his father"]
+    },
+    "bonus": "father",
+    "bonus_hint": {
+      "quote": "Therefore shall a man leave his father and his mother",
+      "source": {"book": "Genesis", "chapter": 2, "start": 24, "end": 24},
+      "source_book_code": "GEN"
+    }
+  },
+  "he": {
+    "riddle": "וַנֹּאמֶר אֶל־אֲדֹנִי לֹא־יוּכַל הַנַּעַר לַעֲזֹב אֶת־אָבִיו וְעָזַב אֶת־אָבִיו וָמֵֽת",
+    "speaker": "יְהוּדָה",
+    "listener": "יוֹסֵף",
+    "options": {
+      "speaker": ["רְאוּבֵן", "בִּנְיָמִין", "יַעֲקֹב"],
+      "listener": ["פַּרְעֹה", "בִּנְיָמִין", "אָבִיו"]
+    },
+    "bonus": "אָבִיו",
+    "bonus_hint": {
+      "quote": "עַל־כֵּן יַֽעֲזָב־אִישׁ אֶת־אָבִיו וְאֶת־אִמּוֹ",
+      "source": {"book": "בראשית", "chapter": 2, "start": 24, "end": 24},
+      "source_book_code": "GEN"
+    }
+  }
+}

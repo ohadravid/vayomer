@@ -25,3 +25,10 @@
 
 - Combined postprocess (options + bonus + hint, no hard options):
   - `data_processing/postprocess_options_with_bonus.py`
+
+## Manual grandma quotes
+
+- Put one bilingual JSON spec per quote in `data/manual_quote_specs/`. Give specs for the same chapter distinct filenames. The builder merges them into one chapter artifact in `data/manual_quotes/`.
+- Keep the riddle as an exact substring of its corpus verse range. Supply exactly one missing bonus word per language, present in both the full quote and its hint.
+- Give each hint a source from a different, non-overlapping verse, then run `task -t data/Taskfile.yaml manual:build` to rebuild the artifacts.
+- Use the local LLM to review the speaker, listener, distractors, and hint before accepting a new manual quote. Add a date override in `src/lib/daily.ts` only when a specific date is requested. Otherwise, leave the quote in the normal rotation.

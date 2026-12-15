@@ -1,0 +1,39 @@
+{
+  "id": "manual-genesis-44-15-grandma",
+  "book_code": "GEN",
+  "chapter": 44,
+  "quote_verse_start": 15,
+  "quote_verse_end": 15,
+  "source_emoji": "👵",
+  "en": {
+    "riddle": "What deed is this that ye have done? wot ye not that such a man as I can certainly divine?",
+    "speaker": "Joseph",
+    "listener": "his brothers",
+    "options": {
+      "speaker": ["Judah", "Benjamin", "Pharaoh"],
+      "listener": ["his father", "Benjamin", "Pharaoh's servants"]
+    },
+    "bonus": "divine",
+    "bonus_hint": {
+      "quote": "and whereby indeed he divineth?",
+      "match_terms": ["divineth"],
+      "source": {"book": "Genesis", "chapter": 44, "start": 5, "end": 5},
+      "source_book_code": "GEN"
+    }
+  },
+  "he": {
+    "riddle": "מָֽה־הַמַּעֲשֶׂה הַזֶּה אֲשֶׁר עֲשִׂיתֶם הֲלוֹא יְדַעְתֶּם כִּֽי־נַחֵשׁ יְנַחֵשׁ אִישׁ אֲשֶׁר כָּמֹֽנִי",
+    "speaker": "יוֹסֵף",
+    "listener": "אֶחָיו",
+    "options": {
+      "speaker": ["יְהוּדָה", "בִּנְיָמִין", "פַּרְעֹה"],
+      "listener": ["אָבִיו", "בִּנְיָמִין", "עַבְדֵי פַרְעֹה"]
+    },
+    "bonus": "יְנַחֵשׁ",
+    "bonus_hint": {
+      "quote": "וְהוּא נַחֵשׁ יְנַחֵשׁ בּוֹ",
+      "source": {"book": "בראשית", "chapter": 44, "start": 5, "end": 5},
+      "source_book_code": "GEN"
+    }
+  }
+}
