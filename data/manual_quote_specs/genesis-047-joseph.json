@@ -1,0 +1,70 @@
+{
+  "id": "manual-genesis-47-16-grandma",
+  "book_code": "GEN",
+  "chapter": 47,
+  "quote_verse_start": 16,
+  "quote_verse_end": 16,
+  "source_emoji": "👵",
+  "en": {
+    "riddle": "Give your cattle; and I will give you for your cattle, if money fail.",
+    "speaker": "Joseph",
+    "listener": "the Egyptians",
+    "options": {
+      "speaker": [
+        "Pharaoh",
+        "Jacob",
+        "Reuben"
+      ],
+      "listener": [
+        "Pharaoh's servants",
+        "his brothers",
+        "the Canaanites"
+      ]
+    },
+    "bonus": "cattle",
+    "bonus_hint": {
+      "quote": "the hand of the LORD is upon thy cattle which is in the field",
+      "match_terms": [
+        "cattle"
+      ],
+      "source": {
+        "book": "Exodus",
+        "chapter": 9,
+        "start": 3,
+        "end": 3
+      },
+      "source_book_code": "EXO"
+    }
+  },
+  "he": {
+    "riddle": "הָבוּ מִקְנֵיכֶם וְאֶתְּנָה לָכֶם בְּמִקְנֵיכֶם אִם־אָפֵס כָּֽסֶף",
+    "speaker": "יוֹסֵף",
+    "listener": "אַנְשֵׁי מִצְרַיִם",
+    "options": {
+      "speaker": [
+        "פַּרְעֹה",
+        "יַעֲקֹב",
+        "רְאוּבֵן"
+      ],
+      "listener": [
+        "עַבְדֵי פַרְעֹה",
+        "אֶחָיו",
+        "הַכְּנַעֲנִים"
+      ]
+    },
+    "bonus": "בְּמִקְנֵיכֶם",
+    "bonus_hint": {
+      "quote": "בְּמִקְנְךָ אֲשֶׁר בַּשָּׂדֶה",
+      "match_terms": [
+        "במקנ"
+      ],
+      "source": {
+        "book": "שמות",
+        "chapter": 9,
+        "start": 3,
+        "end": 3
+      },
+      "source_book_code": "EXO"
+    }
+  }
+}

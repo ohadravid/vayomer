@@ -1,0 +1,70 @@
+{
+  "id": "manual-genesis-47-15-grandma",
+  "book_code": "GEN",
+  "chapter": 47,
+  "quote_verse_start": 15,
+  "quote_verse_end": 15,
+  "source_emoji": "👵",
+  "en": {
+    "riddle": "Give us bread: for why should we die in thy presence? for the money faileth.",
+    "speaker": "the Egyptians",
+    "listener": "Joseph",
+    "options": {
+      "speaker": [
+        "Pharaoh's servants",
+        "Joseph's brothers",
+        "the Canaanites"
+      ],
+      "listener": [
+        "Pharaoh",
+        "Jacob",
+        "Benjamin"
+      ]
+    },
+    "bonus": "faileth",
+    "bonus_hint": {
+      "quote": "My flesh and my heart faileth",
+      "match_terms": [
+        "faileth"
+      ],
+      "source": {
+        "book": "Psalms",
+        "chapter": 73,
+        "start": 26,
+        "end": 26
+      },
+      "source_book_code": "PSA"
+    }
+  },
+  "he": {
+    "riddle": "הָֽבָה־לָּנוּ לֶחֶם וְלָמָּה נָמוּת נֶגְדֶּךָ כִּי אָפֵס כָּֽסֶף",
+    "speaker": "אַנְשֵׁי מִצְרַיִם",
+    "listener": "יוֹסֵף",
+    "options": {
+      "speaker": [
+        "עַבְדֵי פַרְעֹה",
+        "אֲחֵי יוֹסֵף",
+        "הַכְּנַעֲנִים"
+      ],
+      "listener": [
+        "פַּרְעֹה",
+        "יַעֲקֹב",
+        "בִּנְיָמִין"
+      ]
+    },
+    "bonus": "אָפֵס",
+    "bonus_hint": {
+      "quote": "כִּי־אֶפֶס בִּלְעָדָי",
+      "match_terms": [
+        "אפס"
+      ],
+      "source": {
+        "book": "ישעיהו",
+        "chapter": 45,
+        "start": 6,
+        "end": 6
+      },
+      "source_book_code": "ISA"
+    }
+  }
+}

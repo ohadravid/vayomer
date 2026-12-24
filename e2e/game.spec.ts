@@ -582,8 +582,9 @@ test("language switch keeps shared progress and separate drafts", async ({ page 
   await expect(page.locator("html")).toHaveAttribute("lang", "en");
   await expect(page.locator("#feedback")).toHaveText("Nice! Now find the missing word.");
   await expect(page.getByText("Tries: 0/5")).toBeVisible();
-  const enSpeakerAfterSwitch = await page.locator("#inputSpeaker").inputValue();
-  expect(normalize(enSpeakerAfterSwitch, "en")).toBe(normalize(enAnswer.speaker, "en"));
+  await expect
+    .poll(async () => normalize(await page.locator("#inputSpeaker").inputValue(), "en"))
+    .toBe(normalize(enAnswer.speaker, "en"));
   await expect(page.locator("#inputListener")).toHaveValue(enAnswer.listener);
   await expect(page.locator("#inputBonus")).toHaveValue("");
   expect(new URL(page.url()).searchParams.get("puzzle")).toBe(puzzleId);
@@ -596,8 +597,9 @@ test("language switch keeps shared progress and separate drafts", async ({ page 
   await expect(page.locator("html")).toHaveAttribute("lang", "he");
   await expect(page.locator("#feedback")).toHaveText("יפה! עכשיו מצאו את המילה החסרה.");
   await expect(page.getByText("ניסיונות: 0/5")).toBeVisible();
-  const heSpeakerAfterReturn = await page.locator("#inputSpeaker").inputValue();
-  expect(normalize(heSpeakerAfterReturn, "he")).toBe(normalize(heAnswer.speaker, "he"));
+  await expect
+    .poll(async () => normalize(await page.locator("#inputSpeaker").inputValue(), "he"))
+    .toBe(normalize(heAnswer.speaker, "he"));
   await expect(page.locator("#inputListener")).toHaveValue(heAnswer.listener);
   await expect(page.locator("#inputBonus")).toHaveValue(heBonusDraft);
 });
